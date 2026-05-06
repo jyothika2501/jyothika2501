@@ -1,0 +1,59 @@
+---
+const interests = [
+  {
+    title: "Dancing",
+    description: "Whether it's classical or freestyle, dancing is my way of expressing what words can't. It keeps me creative, energized, and reminds me that rhythm exists in everything — even code.",
+    emoji: "💃",
+    color: "accent-rose",
+  },
+  {
+    title: "Singing",
+    description: "Music is my reset button. From soulful melodies to upbeat tracks, singing helps me unwind after a long debugging session and brings joy to my everyday moments.",
+    emoji: "🎵",
+    color: "accent",
+  },
+  {
+    title: "Problem Solving",
+    description: "From Math Olympiads to production incidents — I've always loved puzzles. There's nothing quite like the 'aha!' moment when a complex problem finally clicks into place.",
+    emoji: "🧩",
+    color: "accent-blush",
+  },
+];
+---
+
+<section id="beyond-work" class="py-28 px-6 max-w-5xl mx-auto">
+  <div class="text-center mb-16 reveal">
+    <h2 class="text-sm uppercase tracking-[0.2em] text-accent mb-4 font-medium">Beyond the Code</h2>
+    <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4">
+      The person behind the <span class="gradient-text">engineer</span>
+    </h3>
+    <p class="text-muted max-w-xl mx-auto">
+      Because life is more than pull requests and deployments.
+      Here's what fuels my creativity outside of work.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    {interests.map((interest, i) => (
+      <div
+        class="reveal interactive text-center p-8 rounded-2xl bg-surface/60 border border-white/5 hover:border-accent/20 transition-all duration-500 group"
+        style={`transition-delay: ${i * 120}ms`}
+      >
+        <div class="text-5xl mb-5 group-hover:scale-125 transition-transform duration-500 inline-block">
+          {interest.emoji}
+        </div>
+        <h4 class="text-lg font-bold mb-3 group-hover:text-accent transition-colors">{interest.title}</h4>
+        <p class="text-sm text-muted leading-relaxed">{interest.description}</p>
+      </div>
+    ))}
+  </div>
+
+  <!-- Personal quote -->
+  <div class="mt-12 text-center reveal">
+    <blockquote class="font-script text-2xl md:text-3xl text-accent/70 italic">
+      "I believe the best engineers are the ones who bring their whole selves to work — creativity, curiosity, and a little bit of music."
+    </blockquote>
+  </div>
+</section>
+
+<div class="section-divider max-w-4xl mx-auto"></div>

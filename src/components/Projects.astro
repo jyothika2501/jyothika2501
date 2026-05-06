@@ -1,0 +1,106 @@
+---
+const projects = [
+  {
+    title: "Prepay Credit Escalation Portal",
+    description: "A complete full-stack portal enabling Verizon agents to manage credit escalations with secure multi-level approval workflows. Built with complex RBAC ensuring only authorized personnel can approve high-value transactions.",
+    tech: ["React", "Spring Boot", "Oracle EPS", "RBAC"],
+    metric: "End-to-end ownership",
+    impact: "Used by hundreds of agents daily",
+    gradient: "from-accent/10 to-accent-rose/5",
+  },
+  {
+    title: "SubscriberInquiry Microservice",
+    description: "High-performance reactive API that replaced 4 aging legacy services with a single, resilient endpoint. Designed for non-blocking I/O to handle massive concurrent load with minimal resource consumption.",
+    tech: ["Spring Reactive", "WebFlux", "Microservices", "Oracle"],
+    metric: "400K+ daily requests",
+    impact: "Sub-100ms response times",
+    gradient: "from-accent-rose/10 to-accent-blush/5",
+  },
+  {
+    title: "NumberShare — Smartwatch Provisioning",
+    description: "Asynchronous event-driven system enabling seamless phone-to-smartwatch pairing. Processes MQ messages, audits pairing data, and triggers automated workflow activations in real-time.",
+    tech: ["Apache Camel", "MQ", "Oracle SQL", "EPS Workflows"],
+    metric: "25,000+ pairings",
+    impact: "Launch year success",
+    gradient: "from-accent-blush/10 to-accent/5",
+  },
+  {
+    title: "DataPower → Apache Camel Migration",
+    description: "Strategic middleware migration that eliminated expensive IBM licensing while building a more resilient, maintainable integration layer connecting external clients to Verizon's prepaid backend.",
+    tech: ["Apache Camel", "Middleware", "REST APIs", "Integration"],
+    metric: "Significant cost savings",
+    impact: "Zero-downtime migration",
+    gradient: "from-accent/10 to-accent-blush/5",
+  },
+  {
+    title: "365-Day Device Unlock Policy",
+    description: "Policy engine with intelligent override capabilities, empowering authorized agents to manage device unlock restrictions. Includes audit trails and compliance checks for every override action.",
+    tech: ["Java", "Spring Boot", "React", "Policy Engine"],
+    metric: "200+ activations/month",
+    impact: "Direct revenue impact",
+    gradient: "from-accent-rose/10 to-accent/5",
+  },
+  {
+    title: "NSA Authentication Migration",
+    description: "Enterprise-grade authentication flow migration utilizing advanced encryption, token-based polling, and intelligent routing. Resolved complex bottlenecks in the authentication pipeline.",
+    tech: ["Encryption", "Polling Architecture", "NSA", "Security"],
+    metric: "10% login success ↑",
+    impact: "Millions of users impacted",
+    gradient: "from-accent-blush/10 to-accent-rose/5",
+  },
+];
+---
+
+<section id="projects" class="py-28 px-6 max-w-6xl mx-auto">
+  <div class="text-center mb-16 reveal">
+    <h2 class="text-sm uppercase tracking-[0.2em] text-accent mb-4 font-medium">Featured Work</h2>
+    <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4">
+      Systems I've <span class="gradient-text">architected</span>
+    </h3>
+    <p class="text-muted max-w-2xl mx-auto">
+      Each project represents a real business challenge solved with thoughtful engineering.
+      These systems run in production, serving real customers at scale.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    {projects.map((project, i) => (
+      <div
+        class="tilt-card interactive reveal group p-6 rounded-2xl bg-surface/70 border border-white/5 hover:border-accent/20 transition-all duration-500 relative overflow-hidden"
+        style={`transition-delay: ${i * 80}ms`}
+        data-tilt
+      >
+        <!-- Gradient glow -->
+        <div class={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-700`}></div>
+
+        <div class="relative z-10">
+          <!-- Metrics row -->
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-xs px-3 py-1 rounded-full bg-accent/10 text-accent font-semibold border border-accent/10">
+              {project.metric}
+            </span>
+            <span class="text-xs text-muted">· {project.impact}</span>
+          </div>
+
+          <h4 class="text-lg font-bold mb-3 group-hover:text-accent transition-colors duration-300">
+            {project.title}
+          </h4>
+
+          <p class="text-sm text-muted leading-relaxed mb-5">
+            {project.description}
+          </p>
+
+          <div class="flex flex-wrap gap-2">
+            {project.tech.map((t) => (
+              <span class="text-xs px-2.5 py-1 rounded-full bg-elevated/80 text-muted/80 border border-white/5">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<div class="section-divider max-w-4xl mx-auto"></div>

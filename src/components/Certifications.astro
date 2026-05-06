@@ -1,0 +1,78 @@
+---
+const certifications = [
+  {
+    title: "Java Programming Specialization",
+    issuer: "Coursera",
+    icon: "🎓",
+    link: "https://www.coursera.org/account/accomplishments/specialization/4YOM24Z6OXGU",
+    color: "accent",
+  },
+  {
+    title: "Software Development Specialization",
+    issuer: "Coursera",
+    icon: "🎓",
+    link: "https://www.coursera.org/account/accomplishments/specialization/ZIQ4USY0WGK5",
+    color: "accent-rose",
+  },
+  {
+    title: "Full Stack Development Certificate",
+    issuer: "Coursera",
+    icon: "🎓",
+    link: "https://www.coursera.org/account/accomplishments/specialization/certificate/GMW9X2WXPJWA",
+    color: "accent-blush",
+  },
+  {
+    title: "Python (Basic) Certification",
+    issuer: "HackerRank",
+    icon: "💻",
+    link: "https://www.hackerrank.com/certificates/4b2fa8be92ae",
+    color: "accent",
+  },
+  {
+    title: "Problem Solving (Basic) Certification",
+    issuer: "HackerRank",
+    icon: "💻",
+    link: "https://www.hackerrank.com/certificates/b615c617dcc0",
+    color: "accent-rose",
+  },
+];
+---
+
+<section id="certifications" class="py-28 px-6 max-w-5xl mx-auto">
+  <div class="text-center mb-16 reveal">
+    <h2 class="text-sm uppercase tracking-[0.2em] text-accent mb-4 font-medium">Certifications</h2>
+    <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4">
+      Continuous <span class="gradient-text">learning</span>
+    </h3>
+    <p class="text-muted max-w-xl mx-auto">
+      Always growing, always learning. Here are some of my verified certifications.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {certifications.map((cert, i) => (
+      <a
+        href={cert.link}
+        target="_blank"
+        rel="noopener"
+        class="reveal interactive group p-5 rounded-2xl bg-surface/60 border border-white/5 hover:border-accent/20 transition-all duration-500 block"
+        style={`transition-delay: ${i * 80}ms`}
+      >
+        <div class="flex items-start gap-3">
+          <span class="text-2xl group-hover:scale-110 transition-transform">{cert.icon}</span>
+          <div>
+            <h4 class="text-sm font-semibold text-cream group-hover:text-accent transition-colors leading-tight">
+              {cert.title}
+            </h4>
+            <p class="text-xs text-muted mt-1">{cert.issuer} · Verified</p>
+          </div>
+        </div>
+        <div class="mt-3 text-xs text-accent/60 group-hover:text-accent transition-colors">
+          View Certificate →
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<div class="section-divider max-w-4xl mx-auto"></div>

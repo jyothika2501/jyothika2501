@@ -1,0 +1,150 @@
+---
+---
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Reveal animations
+  document.querySelectorAll('.reveal').forEach((el) => {
+    gsap.fromTo(
+      el,
+      { opacity: 0, y: 40 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+      }
+    );
+  });
+
+  // Timeline line draw
+  const timelineLine = document.querySelector('.timeline-line');
+  if (timelineLine) {
+    gsap.fromTo(
+      timelineLine,
+      { scaleY: 0, transformOrigin: 'top' },
+      {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: timelineLine,
+          start: 'top 80%',
+          end: 'bottom 20%',
+          scrub: 1,
+        },
+      }
+    );
+  }
+
+  // 3D tilt effect
+  document.querySelectorAll('[data-tilt]').forEach((card) => {
+    card.addEventListener('mousemove', (e: Event) => {
+      const mouseEvent = e as MouseEvent;
+      const rect = (card as HTMLElement).getBoundingClientRect();
+      const x = (mouseEvent.clientX - rect.left) / rect.width - 0.5;
+      const y = (mouseEvent.clientY - rect.top) / rect.height - 0.5;
+      gsap.to(card, {
+        rotateY: x * 8,
+        rotateX: -y * 8,
+        scale: 1.02,
+        duration: 0.4,
+        ease: 'power2.out',
+        transformPerspective: 1000,
+      });
+    });
+    card.addEventListener('mouseleave', () => {
+      gsap.to(card, {
+        rotateY: 0,
+        rotateX: 0,
+        scale: 1,
+        duration: 0.6,
+        ease: 'elastic.out(1, 0.5)',
+      });
+    });
+  });
+
+  // Magnetic button effect
+  document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+    btn.addEventListener('mousemove', (e: Event) => {
+      const mouseEvent = e as MouseEvent;
+      const rect = (btn as HTMLElement).getBoundingClientRect();
+      const x = mouseEvent.clientX - rect.left - rect.width / 2;
+      const y = mouseEvent.clientY - rect.top - rect.height / 2;
+      gsap.to(btn, {
+        x: x * 0.2,
+        y: y * 0.2,
+        duration: 0.3,
+        ease: 'power2.out',
+      });
+    });
+    btn.addEventListener('mouseleave', () => {
+      gsap.to(btn, {
+        x: 0,
+        y: 0,
+        duration: 0.5,
+        ease: 'elastic.out(1, 0.4)',
+      });
+    });
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector((anchor as HTMLAnchorElement).getAttribute('href')!);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Skill bars animation on reveal
+  document.querySelectorAll('.skill-bar').forEach((bar) => {
+    ScrollTrigger.create({
+      trigger: bar,
+      start: 'top 90%',
+      onEnter: () => {
+        (bar as HTMLElement).style.transform = 'scaleX(1)';
+      },
+    });
+  });
+
+  // Lazy load sections - defer offscreen content
+  const lazyElements = document.querySelectorAll('[data-lazy]');
+  const lazyObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          (entry.target as HTMLElement).classList.add('lazy-loaded');
+          lazyObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: '200px' }
+  );
+  lazyElements.forEach((el) => lazyObserver.observe(el));
+
+  // Stagger children animation
+  const staggerElements = document.querySelectorAll('.stagger-children');
+  const staggerObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          staggerObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  staggerElements.forEach((el) => staggerObserver.observe(el));
+</script>

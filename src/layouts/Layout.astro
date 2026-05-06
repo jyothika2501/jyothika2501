@@ -1,0 +1,133 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = 'Jyothika Bellamkonda | Full Stack Engineer at Verizon', description = 'Full Stack Software Engineer with 3.5+ years at Verizon, building high-performance systems with Java, Spring Boot & React that serve millions of customers daily.' } = Astro.props;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jyothika Bellamkonda",
+  "jobTitle": "Full Stack Software Engineer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Verizon"
+  },
+  "url": "https://jyothikabellamkonda.com",
+  "email": "bjyothika36@gmail.com",
+  "sameAs": ["https://www.linkedin.com/in/jyothika-bellamkonda"],
+  "knowsAbout": ["Java", "Spring Boot", "React", "Microservices", "AWS", "Oracle Database"],
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Jawaharlal Nehru Technological University, Hyderabad"
+  }
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Jyothika Bellamkonda" />
+    <meta name="theme-color" content="#1a1118" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jyothikabellamkonda.com" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://jyothikabellamkonda.com" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+    <a href="#about" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-accent focus:text-base focus:rounded">
+      Skip to content
+    </a>
+
+    <!-- Page load animation -->
+    <div class="page-loader" id="page-loader">
+      <div class="loader-wrapper">
+        <div class="loader-spinner"></div>
+        <div class="loader-spinner-inner"></div>
+        <span class="loader-text">JB</span>
+      </div>
+      <span class="loader-subtitle">Loading portfolio</span>
+    </div>
+
+    <slot />
+
+    <script>
+      // Page loader
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.getElementById('page-loader')?.classList.add('loaded');
+        }, 800);
+      });
+
+      // Custom cursor with smooth follow
+      const dot = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+
+      if (dot && ring && window.innerWidth > 768) {
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          dot.style.left = mouseX + 'px';
+          dot.style.top = mouseY + 'px';
+        });
+
+        const animateRing = () => {
+          ringX += (mouseX - ringX) * 0.15;
+          ringY += (mouseY - ringY) * 0.15;
+          ring.style.left = ringX + 'px';
+          ring.style.top = ringY + 'px';
+          requestAnimationFrame(animateRing);
+        };
+        animateRing();
+
+        document.querySelectorAll('a, button, .interactive').forEach((el) => {
+          el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+          el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+        });
+      }
+
+      // Scroll progress
+      const progress = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+        if (progress) progress.style.transform = `scaleX(${scrolled})`;
+      }, { passive: true });
+    </script>
+  </body>
+</html>

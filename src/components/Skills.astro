@@ -1,0 +1,127 @@
+---
+const skillCategories = [
+  {
+    category: "Backend Engineering",
+    description: "Building resilient, high-throughput systems that handle millions of requests",
+    skills: [
+      { name: "Java", level: 95, detail: "Core language · 3.5 years" },
+      { name: "Spring Boot", level: 92, detail: "Microservices · REST APIs" },
+      { name: "Spring Reactive (WebFlux)", level: 85, detail: "Non-blocking · High concurrency" },
+      { name: "Apache Camel", level: 80, detail: "Integration · Middleware" },
+    ],
+    icon: "⚡",
+    color: "accent",
+  },
+  {
+    category: "Frontend Development",
+    description: "Crafting interfaces that are intuitive, accessible, and performant",
+    skills: [
+      { name: "React.js", level: 88, detail: "SPAs · Component architecture" },
+      { name: "JavaScript (ES6+)", level: 90, detail: "Core · Async patterns" },
+      { name: "HTML5 / CSS3", level: 85, detail: "Semantic · Responsive" },
+      { name: "TypeScript", level: 75, detail: "Type-safe development" },
+    ],
+    icon: "🎨",
+    color: "accent-rose",
+  },
+  {
+    category: "Data & Cloud",
+    description: "Managing complex data layers and cloud infrastructure at scale",
+    skills: [
+      { name: "Oracle Database", level: 88, detail: "PL/SQL · EPS · Complex queries" },
+      { name: "PostgreSQL", level: 80, detail: "Relational · Performance tuning" },
+      { name: "AWS (EC2, S3, Lambda)", level: 78, detail: "Cloud deployment · Serverless" },
+      { name: "SQL / PL/SQL", level: 90, detail: "Stored procedures · Optimization" },
+    ],
+    icon: "🗄️",
+    color: "accent-blush",
+  },
+  {
+    category: "Architecture & Security",
+    description: "Designing systems that are secure by default and built to scale",
+    skills: [
+      { name: "Microservices Architecture", level: 90, detail: "Distributed systems design" },
+      { name: "RESTful API Design", level: 92, detail: "Standards · Documentation" },
+      { name: "E2E Encryption", level: 82, detail: "Tokenization · Security codes" },
+      { name: "Event-Driven Architecture", level: 80, detail: "MQ · Async processing" },
+    ],
+    icon: "🔒",
+    color: "accent",
+  },
+  {
+    category: "Tools & Practices",
+    description: "The ecosystem that powers my daily workflow",
+    skills: [
+      { name: "Git & GitHub", level: 90, detail: "Version control · Collaboration" },
+      { name: "SonarQube / Fortify", level: 85, detail: "Code quality · Security scans" },
+      { name: "Kibana / Logging", level: 82, detail: "Observability · Debugging" },
+      { name: "Jira / Agile", level: 88, detail: "Sprint planning · Delivery" },
+    ],
+    icon: "🛠️",
+    color: "accent-rose",
+  },
+];
+---
+
+<section id="skills" class="py-28 px-6 max-w-6xl mx-auto">
+  <div class="text-center mb-16 reveal">
+    <h2 class="text-sm uppercase tracking-[0.2em] text-accent mb-4 font-medium">Technical Expertise</h2>
+    <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4">
+      Skills that <span class="gradient-text">deliver results</span>
+    </h3>
+    <p class="text-muted max-w-2xl mx-auto">
+      From architecting backend systems processing hundreds of thousands of daily requests
+      to building pixel-perfect frontends — here's what I bring to the table.
+    </p>
+  </div>
+
+  <div class="space-y-8">
+    {skillCategories.map((cat, i) => (
+      <div
+        class="reveal p-6 md:p-8 rounded-2xl bg-surface/60 border border-white/5 hover:border-accent/15 transition-all duration-500 group"
+        style={`transition-delay: ${i * 80}ms`}
+      >
+        <div class="flex items-start gap-4 mb-6">
+          <span class="text-3xl">{cat.icon}</span>
+          <div>
+            <h4 class="text-xl font-bold group-hover:text-accent transition-colors">{cat.category}</h4>
+            <p class="text-sm text-muted mt-1">{cat.description}</p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          {cat.skills.map((skill) => (
+            <div class="space-y-2">
+              <div class="flex justify-between items-baseline">
+                <span class="text-sm font-medium text-cream">{skill.name}</span>
+                <span class="text-xs text-muted">{skill.detail}</span>
+              </div>
+              <div class="h-1.5 bg-elevated rounded-full overflow-hidden">
+                <div
+                  class={`h-full rounded-full bg-gradient-to-r from-${cat.color} to-${cat.color}/50 skill-bar`}
+                  style={`width: ${skill.level}%; background: linear-gradient(90deg, var(--bar-color), var(--bar-color-end));`}
+                  data-width={skill.level}
+                ></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<div class="section-divider max-w-4xl mx-auto"></div>
+
+<style>
+  .skill-bar {
+    --bar-color: #c9a87c;
+    --bar-color-end: rgba(201, 168, 124, 0.4);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.active .skill-bar {
+    transform: scaleX(1);
+  }
+</style>

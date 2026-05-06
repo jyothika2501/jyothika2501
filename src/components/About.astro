@@ -1,0 +1,73 @@
+---
+import DevFigurine from './DevFigurine.tsx';
+---
+
+<section id="about" class="py-28 px-6 max-w-6xl mx-auto">
+  <div class="grid md:grid-cols-5 gap-12 items-center">
+    <!-- Animated figurine -->
+    <div class="md:col-span-2 flex justify-center reveal">
+      <div class="relative">
+        <div class="absolute inset-0 bg-accent-rose/5 rounded-full blur-3xl scale-150"></div>
+        <div class="relative w-64 h-64 md:w-80 md:h-80">
+          <DevFigurine client:visible />
+        </div>
+        <!-- Decorative floating dots -->
+        <div class="absolute -top-4 -right-4 w-8 h-8 rounded-full bg-accent/20 float-element"></div>
+        <div class="absolute -bottom-2 -left-6 w-6 h-6 rounded-full bg-accent-rose/20 float-element"></div>
+      </div>
+    </div>
+
+    <!-- Bio -->
+    <div class="md:col-span-3 reveal">
+      <h2 class="text-sm uppercase tracking-[0.2em] text-accent mb-4 font-medium">About Me</h2>
+      <h3 class="font-serif text-3xl md:text-4xl font-bold mb-8 leading-tight italic">
+        A developer who believes<br />great code tells a <span class="gradient-text not-italic">story</span>
+      </h3>
+
+      <div class="space-y-4 text-muted leading-relaxed">
+        <p class="text-lg">
+          Hi! I'm Jyothika — a full stack engineer who fell in love with building things that
+          <em class="text-cream not-italic">actually matter</em>. For the past 3.5 years at
+          <span class="verizon-badge">Verizon</span>, I've been architecting backend systems
+          that millions of customers rely on every single day.
+        </p>
+        <p>
+          My journey started with a fascination for mathematics (yes, I was that kid who loved
+          Olympiads!) and evolved into a passion for solving complex engineering puzzles. Today,
+          I specialize in building high-performance Java microservices and intuitive React interfaces
+          — the kind of systems where every millisecond counts and every user interaction feels seamless.
+        </p>
+        <p>
+          What drives me? The thrill of taking a tangled, legacy system and transforming it into
+          something elegant. The satisfaction of seeing a metric jump — like when my API consolidation
+          went from handling scattered requests to processing <span class="text-accent font-medium">400,000+ calls daily</span>,
+          smoothly. Or recovering <span class="text-accent font-medium">$40,000 in revenue</span> by
+          tracing a single billing defect to its root cause.
+        </p>
+        <p>
+          When I'm not debugging production issues or designing system architectures, you'll find me
+          dancing to my favorite beats or singing along to soulful melodies — because creativity
+          isn't just for code. ✨
+        </p>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="grid grid-cols-3 gap-4 mt-8 pt-8 border-t border-white/5">
+        <div class="text-center">
+          <p class="text-2xl font-bold text-accent">3.5+</p>
+          <p class="text-xs text-muted mt-1">Years Experience</p>
+        </div>
+        <div class="text-center">
+          <p class="text-2xl font-bold text-accent-rose">400K+</p>
+          <p class="text-xs text-muted mt-1">Daily API Requests</p>
+        </div>
+        <div class="text-center">
+          <p class="text-2xl font-bold text-accent-blush">6+</p>
+          <p class="text-xs text-muted mt-1">Production Systems</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider max-w-4xl mx-auto"></div>

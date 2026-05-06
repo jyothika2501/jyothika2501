@@ -1,0 +1,129 @@
+---
+const experiences = [
+  {
+    role: "Engineer II — Software Development",
+    company: "Verizon India",
+    location: "Hyderabad",
+    period: "Dec 2023 — Present",
+    summary: "Leading critical billing and security initiatives across Verizon's prepaid ecosystem, directly impacting revenue and millions of customer accounts.",
+    metrics: [
+      { value: "$40K", label: "Revenue Recovered" },
+      { value: "200+", label: "New Activations" },
+      { value: "10%", label: "Login Success ↑" },
+    ],
+    highlights: [
+      {
+        title: "Revenue Recovery — ACSS Billing Fix",
+        detail: "Identified and resolved a critical revenue-impacting defect within the core ACSS billing architecture. Used Kibana log analysis to trace duplicate transaction hits directly to the Oracle backend, executing a root-cause fix that recovered and safeguarded $40,000 in revenue.",
+      },
+      {
+        title: "Full-Stack Portal — Prepay Credit Escalation",
+        detail: "Designed and engineered the complete Prepay Credit Escalation portal from scratch using React and Spring Boot. Implemented complex role-based access controls (RBAC) within the Oracle EPS database, enforcing secure requester-approver workflows used by hundreds of agents daily.",
+      },
+      {
+        title: "365-Day Device Unlock Policy Engine",
+        detail: "Engineered a policy engine with override capabilities within the ACSS application using Java, Spring Boot, and React. Empowered authorized agents to bypass standard renewal restrictions, directly facilitating 200+ new customer activations during the launch month alone.",
+      },
+      {
+        title: "Authentication Migration — NSA",
+        detail: "Migrated Adaptive Authentication (AA) flows to NSA utilizing advanced encryption and polling architectures. Diagnosed and resolved complex routing bottlenecks, delivering a frictionless user experience and driving a measurable 10% increase in overall login success rates.",
+      },
+      {
+        title: "E2E Encryption — Account Security Codes",
+        detail: "Implemented a comprehensive End-to-End encryption strategy for Account Security Codes (ASC), transitioning to a tokenized data model with EPS validation to mitigate security vulnerabilities and protect sensitive customer data across all touchpoints.",
+      },
+    ],
+  },
+  {
+    role: "Engineer I — Software Development",
+    company: "Verizon India",
+    location: "Hyderabad",
+    period: "Jul 2022 — Nov 2023",
+    summary: "Built foundational microservices and middleware systems that now serve as the backbone of Verizon's prepaid platform, handling massive daily traffic.",
+    metrics: [
+      { value: "400K+", label: "Daily Requests" },
+      { value: "25K+", label: "Device Pairings" },
+      { value: "91.4%", label: "Test Coverage" },
+    ],
+    highlights: [
+      {
+        title: "SubscriberInquiry Microservice",
+        detail: "Designed and deployed a high-performance microservice API using the Spring Reactive (WebFlux) framework, successfully consolidating 4 legacy APIs into a single resilient endpoint processing 400,000+ daily requests with sub-100ms response times.",
+      },
+      {
+        title: "NumberShare — Smartwatch Provisioning",
+        detail: "Orchestrated seamless smartwatch provisioning by developing Camel-based UpdateOrderListener components to process asynchronous MQ messages, audit pairing data in Oracle SQL, and trigger automated EPS-Workflow activations. Successfully facilitated 25,000+ phone-to-smartwatch pairings during the launch year.",
+      },
+      {
+        title: "DataPower → Apache Camel Migration",
+        detail: "Architected the core middleware migration from IBM DataPower to Apache Camel, significantly optimizing licensing costs while developing resilient, fault-tolerant middleware connecting external clients with the Prepaid EPS backend system.",
+      },
+      {
+        title: "Security & Quality Champion",
+        detail: "Elevated application security across the entire Prepaid portfolio by remediating critical vulnerabilities identified via weekly Fortify scans. Aggressively drove SonarQube test coverage from 84% to 91.4%, establishing new quality benchmarks for the team.",
+      },
+    ],
+  },
+];
+---
+
+<section id="experience" class="py-28 px-6 max-w-5xl mx-auto">
+  <div class="text-center mb-16 reveal">
+    <h2 class="text-sm uppercase tracking-[0.2em] text-accent mb-4 font-medium">Professional Journey</h2>
+    <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4">
+      Building at <span class="verizon-badge text-3xl md:text-4xl">Verizon</span>
+    </h3>
+    <p class="text-muted max-w-2xl mx-auto">
+      3.5 years of shipping production systems that serve millions of customers,
+      recovering revenue, and raising the bar on engineering quality.
+    </p>
+  </div>
+
+  <div class="relative">
+    <!-- Timeline line -->
+    <div class="absolute left-4 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-accent via-accent-rose to-transparent timeline-line"></div>
+
+    {experiences.map((exp, i) => (
+      <div class="relative mb-16 pl-12 md:pl-20 reveal">
+        <!-- Timeline dot -->
+        <div class="absolute left-2.5 md:left-6.5 top-2 w-3 h-3 rounded-full bg-accent border-2 border-base shadow-lg shadow-accent/20"></div>
+
+        <!-- Header -->
+        <div class="mb-6">
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span class="text-xs px-3 py-1 rounded-full bg-verizon/10 text-verizon font-semibold border border-verizon/20">
+              Verizon
+            </span>
+            <span class="text-xs text-muted">{exp.period}</span>
+          </div>
+          <h4 class="text-xl md:text-2xl font-bold text-cream">{exp.role}</h4>
+          <p class="text-muted text-sm mt-1">{exp.location} · {exp.summary}</p>
+        </div>
+
+        <!-- Metrics -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          {exp.metrics.map((m) => (
+            <div class="text-center p-3 rounded-xl bg-surface/80 border border-white/5">
+              <p class="text-lg md:text-xl font-bold text-accent">{m.value}</p>
+              <p class="text-xs text-muted mt-0.5">{m.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Highlights -->
+        <div class="space-y-4">
+          {exp.highlights.map((h) => (
+            <div class="p-4 rounded-xl bg-surface/40 border border-white/5 hover:border-accent/15 transition-all group">
+              <h5 class="text-sm font-semibold text-cream group-hover:text-accent transition-colors mb-1">
+                {h.title}
+              </h5>
+              <p class="text-sm text-muted leading-relaxed">{h.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<div class="section-divider max-w-4xl mx-auto"></div>

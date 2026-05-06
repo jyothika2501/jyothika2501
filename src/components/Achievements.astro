@@ -1,0 +1,55 @@
+---
+const achievements = [
+  {
+    title: "Spotlight Award",
+    description: "Recognized by leadership for exceptional performance, proactive problem-solving, and going above and beyond in delivering critical features.",
+    detail: "March 2023 · Verizon India",
+    icon: "🏆",
+  },
+  {
+    title: "TSEAMCET — Rank 918",
+    description: "Secured a top rank among 100,000+ candidates in the Telangana State Engineering Entrance Examination, demonstrating strong analytical and problem-solving abilities.",
+    detail: "2018 · Telangana State",
+    icon: "🎯",
+  },
+  {
+    title: "Mathematics Olympiad Qualifier",
+    description: "Selected in the prestigious Srinivasa Ramanujan Exam and International Mathematics Olympiads — a testament to deep logical thinking and mathematical aptitude.",
+    detail: "National & International Level",
+    icon: "🧮",
+  },
+  {
+    title: "Quality Champion",
+    description: "Drove team-wide code quality improvements, raising SonarQube coverage from 84% to 91.4% and establishing new security benchmarks across the Prepaid portfolio.",
+    detail: "2022-2023 · Verizon",
+    icon: "✨",
+  },
+];
+---
+
+<section id="achievements" class="py-28 px-6 max-w-5xl mx-auto">
+  <div class="text-center mb-16 reveal">
+    <h2 class="text-sm uppercase tracking-[0.2em] text-accent mb-4 font-medium">Recognition</h2>
+    <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4">
+      Milestones & <span class="gradient-text">achievements</span>
+    </h3>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    {achievements.map((a, i) => (
+      <div
+        class="reveal interactive p-6 rounded-2xl bg-surface/60 border border-white/5 hover:border-accent/20 transition-all duration-500 group flex gap-5"
+        style={`transition-delay: ${i * 100}ms`}
+      >
+        <span class="text-4xl group-hover:scale-110 transition-transform shrink-0">{a.icon}</span>
+        <div>
+          <h4 class="text-lg font-bold mb-1 group-hover:text-accent transition-colors">{a.title}</h4>
+          <p class="text-sm text-muted leading-relaxed mb-2">{a.description}</p>
+          <p class="text-xs text-accent/60">{a.detail}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<div class="section-divider max-w-4xl mx-auto"></div>

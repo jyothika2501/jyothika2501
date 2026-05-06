@@ -1,0 +1,65 @@
+---
+import GenerativeBg from './GenerativeBg.tsx';
+import TypingEffect from './TypingEffect.tsx';
+---
+
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <GenerativeBg client:visible />
+
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+    <!-- Availability badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface/60 backdrop-blur-sm border border-accent/20 mb-8 hero-badge opacity-0">
+      <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+      <span class="text-sm text-muted">Open to opportunities</span>
+    </div>
+
+    <!-- Name - prominent -->
+    <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-4 hero-title opacity-0">
+      <span class="text-cream italic">Jyothika</span><br />
+      <span class="gradient-text">Bellamkonda</span>
+    </h1>
+
+    <!-- Role with Verizon -->
+    <p class="text-lg md:text-xl text-muted mb-2 hero-role opacity-0">
+      Full Stack Software Engineer at <span class="verizon-badge">Verizon</span>
+    </p>
+
+    <!-- AI Typing effect -->
+    <div class="h-8 mt-4 hero-typing opacity-0">
+      <TypingEffect client:idle />
+    </div>
+
+    <!-- Personal tagline -->
+    <p class="font-script text-2xl md:text-3xl text-accent/80 mt-6 hero-tagline opacity-0">
+      "Code with purpose, build with passion"
+    </p>
+
+    <!-- CTA -->
+    <div class="mt-10 flex gap-4 justify-center hero-cta opacity-0">
+      <a href="#experience" class="magnetic-btn interactive px-7 py-3.5 bg-accent text-base font-semibold rounded-full hover:shadow-lg hover:shadow-accent/20 transition-all">
+        Explore My Journey
+      </a>
+      <a href="/assets/Jyothika_Bellamkonda_Resume.pdf" download class="magnetic-btn interactive px-7 py-3.5 border border-accent/30 text-accent rounded-full hover:bg-accent/5 transition-all">
+        Download Resume ↓
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted/50">
+    <span class="text-xs tracking-[0.3em] uppercase">Discover</span>
+    <div class="w-px h-10 bg-gradient-to-b from-accent/50 to-transparent"></div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const tl = gsap.timeline({ delay: 0.2 });
+  tl.fromTo('.hero-badge', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6 })
+    .fromTo('.hero-title', { opacity: 0, y: 40, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 1, ease: 'power3.out' }, '-=0.3')
+    .fromTo('.hero-role', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.5')
+    .fromTo('.hero-typing', { opacity: 0 }, { opacity: 1, duration: 0.5 }, '-=0.3')
+    .fromTo('.hero-tagline', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.2')
+    .fromTo('.hero-cta', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.3');
+</script>
